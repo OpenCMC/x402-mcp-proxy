@@ -29,6 +29,7 @@ import {
   type PaymentLimits,
   type SpendTracker,
 } from "./payment.js";
+import { listAllTools } from "./tools.js";
 
 // Config is read only from the proxy's own install dir (parent of src/ or dist/),
 // never from the cwd the MCP host happens to launch us in.
@@ -254,7 +255,7 @@ async function discoverTools(
   for (const mcp of x402MCPs) {
     try {
       const client = await connectRemoteMcp(mcp, payment);
-      const { tools } = await client.listTools();
+      const tools = await listAllTools(client);
 
       for (const tool of tools) {
         const prefixedName = `${mcp.prefix}_${tool.name}`;
